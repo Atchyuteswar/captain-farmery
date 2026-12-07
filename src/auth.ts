@@ -3,10 +3,15 @@ import CredentialsProvider from "next-auth/providers/credentials"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/prisma"
 import bcrypt from "bcryptjs"
+import { checkRateLimit } from "@/lib/rate-limit"
+import { normalizeEmail } from "@/lib/security"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    maxAge: 7 * 24 * 60 * 60, // 7 days
+  },
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -19,16 +24,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null
         }
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string }
+        const email = normalizeEmail(String(credentials.email))
+        const rate = checkRateLimit(`login:${email}`, 10, 15 * 60 * 1000)
+        if (!rate.allowed) {
+          throw new Error("TOO_MANY_ATTEMPTS")
+        }
+
+        const user = await prisma.user.findFirst({
+          where: { email: { equals: email, mode: "insensitive" } }
         })
 
-        if (!user || !user.passwordHash) {
+        if (!user || !user.passwordHash || !user.isActive) {
           return null
         }
 
         const isPasswordValid = await bcrypt.compare(
-          credentials.password as string,
+          String(credentials.password),
           user.passwordHash
         )
 

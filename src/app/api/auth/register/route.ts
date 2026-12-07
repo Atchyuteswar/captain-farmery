@@ -1,10 +1,24 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { isValidEmail, normalizeEmail, validatePasswordStrength } from "@/lib/security";
 
 export async function POST(request: Request) {
   try {
-    const { name, email, password } = await request.json();
+    const ip = getClientIp(request.headers);
+    const rate = checkRateLimit(`register:${ip}`, 5, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many registration attempts. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const body = await request.json();
+    const rawName = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? normalizeEmail(body.email) : "";
+    const password = typeof body.password === "string" ? body.password : "";
 
     if (!email || !password) {
       return NextResponse.json(
@@ -13,16 +27,22 @@ export async function POST(request: Request) {
       );
     }
 
-    if (password.length < 6) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
-        { error: "Password must be at least 6 characters" },
+        { error: "Please enter a valid email address" },
         { status: 400 }
       );
     }
 
-    // Check if user already exists
-    const existingUser = await prisma.user.findUnique({
-      where: { email },
+    const passwordError = validatePasswordStrength(password);
+    if (passwordError) {
+      return NextResponse.json({ error: passwordError }, { status: 400 });
+    }
+
+    // Check if user already exists (case-insensitive)
+    const existingUser = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } },
+      select: { id: true },
     });
 
     if (existingUser) {
@@ -32,12 +52,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Hash password and create user
-    const passwordHash = await bcrypt.hash(password, 10);
+    // Hash password with strong cost factor and create user
+    const passwordHash = await bcrypt.hash(password, 12);
 
     const user = await prisma.user.create({
       data: {
-        name: name || null,
+        name: rawName ? rawName.slice(0, 100) : null,
         email,
         passwordHash,
         role: "CUSTOMER",
