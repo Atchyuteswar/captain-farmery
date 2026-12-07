@@ -14,7 +14,8 @@ import {
   FolderTree,
   Menu,
   X,
-  RotateCcw
+  RotateCcw,
+  FlaskConical
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signOut } from "next-auth/react";
@@ -65,6 +66,9 @@ export default function AdminMobileMenu() {
           </Link>
           <Link href="/admin/faqs" onClick={() => setIsOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted text-foreground font-medium">
             <HelpCircle className="w-5 h-5 text-muted-foreground" /> FAQs
+          </Link>
+          <Link href="/admin/lab-reports" onClick={() => setIsOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted text-foreground font-medium">
+            <FlaskConical className="w-5 h-5 text-muted-foreground" /> Lab Reports
           </Link>
           <Link href="/admin/settings" onClick={() => setIsOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted text-foreground font-medium">
             <Settings className="w-5 h-5 text-muted-foreground" /> Settings

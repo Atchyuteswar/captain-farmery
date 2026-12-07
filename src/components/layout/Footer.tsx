@@ -33,6 +33,7 @@ export default function Footer() {
             <h4 className="font-bold">Quick Links</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/shop" className="hover:text-primary transition-colors">Shop All</Link></li>
+              <li><Link href="/lab-reports" className="hover:text-primary transition-colors">Lab Reports</Link></li>
               <li><Link href="/about" className="hover:text-primary transition-colors">Our Story</Link></li>
               <li><Link href="/account/orders" className="hover:text-primary transition-colors">Track Order</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>

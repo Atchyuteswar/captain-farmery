@@ -12,7 +12,8 @@ import {
   FolderTree,
   Menu,
   X,
-  RotateCcw
+  RotateCcw,
+  FlaskConical
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AdminMobileMenu from "./AdminMobileMenu";
@@ -80,6 +81,12 @@ export default function AdminLayout({
             className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted text-foreground font-medium transition-colors"
           >
             <HelpCircle className="w-5 h-5 text-muted-foreground" /> FAQs
+          </Link>
+          <Link 
+            href="/admin/lab-reports" 
+            className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted text-foreground font-medium transition-colors"
+          >
+            <FlaskConical className="w-5 h-5 text-muted-foreground" /> Lab Reports
           </Link>
           <Link 
             href="/admin/settings" 

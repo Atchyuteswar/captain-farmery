@@ -617,3 +617,27 @@ model FAQ {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+enum LabTestStatus {
+  PASSED
+  PENDING
+  FAILED
+}
+
+model HoneyBatchReport {
+  id               String        @id @default(cuid())
+  batchNumber      String        @unique
+  productName      String        @default("Pure Raw Honey")
+  labName          String
+  testedAt         DateTime
+  harvestDate      DateTime?
+  bestBeforeMonths Int           @default(24)
+  status           LabTestStatus @default(PASSED)
+  reportUrl        String
+  summary          String?       @db.Text
+  isActive         Boolean       @default(true)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([isActive, testedAt])
+}
