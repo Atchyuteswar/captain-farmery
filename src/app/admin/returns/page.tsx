@@ -3,7 +3,6 @@ import { auth } from "@/auth";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ReturnActionDialog from "./ReturnActionDialog";
-import { format } from "date-fns";
 
 export default async function AdminReturnsPage() {
   const session = await auth();
@@ -56,7 +55,11 @@ export default async function AdminReturnsPage() {
                 returns.map((req) => (
                   <tr key={req.id} className="hover:bg-muted/20">
                     <td className="px-6 py-4">
-                      {format(new Date(req.createdAt), "MMM d, yyyy")}
+                      {new Date(req.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
                     </td>
                     <td className="px-6 py-4 font-medium">
                       <Link href={`/admin/orders/${req.orderId}`} className="text-primary hover:underline">
