@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, User, Heart, Menu, ShieldCheck, X, Moon, Sun } from "lucide-react";
+import { Search, User, Heart, Menu, ShieldCheck, X } from "lucide-react";
 import Image from "next/image";
 import { Button, buttonVariants } from "@/components/ui/button";
 import SearchBar from "@/components/layout/SearchBar";
@@ -10,12 +10,6 @@ import CartButton from "@/components/cart/CartButton";
 
 export default function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
-
-  const toggleDarkMode = () => {
-    setIsDark(!isDark);
-    document.documentElement.classList.toggle("dark");
-  };
 
   return (
     <>
@@ -48,12 +42,6 @@ export default function Header({ isAdmin = false }: { isAdmin?: boolean }) {
 
             <Button variant="ghost" size="icon" className="md:hidden">
               <Search className="h-5 w-5" />
-            </Button>
-
-            {/* Dark Mode Toggle */}
-            <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="hidden sm:inline-flex">
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              <span className="sr-only">Toggle dark mode</span>
             </Button>
             
             <Link href="/account" className={buttonVariants({ variant: "ghost", size: "icon" })}>
@@ -115,16 +103,6 @@ export default function Header({ isAdmin = false }: { isAdmin?: boolean }) {
           <Link href="/account/orders" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted font-medium transition-colors">
             My Orders
           </Link>
-
-          <div className="border-t my-4" />
-
-          <button
-            onClick={() => { toggleDarkMode(); setMobileMenuOpen(false); }}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted font-medium transition-colors text-left w-full"
-          >
-            {isDark ? <Sun className="w-5 h-5 text-muted-foreground" /> : <Moon className="w-5 h-5 text-muted-foreground" />}
-            {isDark ? "Light Mode" : "Dark Mode"}
-          </button>
         </nav>
       </div>
     </>

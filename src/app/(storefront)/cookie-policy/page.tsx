@@ -27,7 +27,7 @@ export default function CookiePolicyPage() {
           <ul className="list-disc pl-6 text-muted-foreground space-y-2 mt-2">
             <li><strong>Essential Cookies:</strong> Required for website functionality, such as authentication and cart management.</li>
             <li><strong>Analytics Cookies:</strong> Help us understand how visitors interact with our website so we can improve the experience.</li>
-            <li><strong>Preference Cookies:</strong> Remember your settings and preferences (e.g., dark mode, cookie consent).</li>
+            <li><strong>Preference Cookies:</strong> Remember your settings and preferences (e.g., cookie consent, display preferences).</li>
           </ul>
         </section>
 
